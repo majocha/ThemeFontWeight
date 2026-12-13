@@ -48,9 +48,10 @@ Each workflow run keeps the VSIX as an artifact.
 - **Open VSIX Gallery**: each push to `main` uploads the VSIX to the
   [Open VSIX Gallery](https://www.vsixgallery.com/extension/ThemeFontWeight.89a14773-bca2-4e64-bf7e-042c93a72c09).
   This gives nightly builds. No account or token is necessary.
-- **Visual Studio Marketplace**: put `[release]` in the commit message, or start the workflow
-  manually. The workflow then publishes to the Marketplace and makes a GitHub release with
-  the tag `v<version>`. The repository secret `VS_MARKETPLACE_PAT` must contain the token (see below).
+- **Visual Studio Marketplace**: start the workflow `.github/workflows/release.yml` from the
+  Actions tab (**Run workflow**). It builds and tests the head of `main`, publishes it to the
+  Marketplace, and makes a GitHub release with the tag `v<version>`. It uses Marketplace Trusted
+  Publishing (GitHub OIDC), so it needs no token.
 
 To get the nightly builds in Visual Studio:
 
