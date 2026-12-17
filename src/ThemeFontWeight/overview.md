@@ -8,6 +8,8 @@ Written entirely in F#.
 |---|---|
 | ![Editor text with the default weight](https://raw.githubusercontent.com/majocha/ThemeFontWeight/main/art/before.png) | ![Editor text with a lighter weight](https://raw.githubusercontent.com/majocha/ThemeFontWeight/main/art/after.png) |
 
+You need a variable weight font, for example JetBrains Mono.
+
 ## Settings
 
 1. Select **Tools > Options**.
@@ -55,6 +57,7 @@ The two settings synchronize with your other Visual Studio installations. To use
 ## Requirements
 
 - Visual Studio 2026 (18.x), x64. Insiders builds are supported.
+- A variable weight font, for example JetBrains Mono.
 
 ## Remove the extension
 
