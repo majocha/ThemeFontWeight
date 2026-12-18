@@ -23,6 +23,8 @@ Above the settings, a preview shows the editor font and the weights that it has.
 theme and for the dark theme, it shows sample text and the weights that Visual Studio uses for
 regular and bold text. If the font does not have a weight, the preview shows a warning.
 
+![The Theme Font Weight settings page with the preview](https://raw.githubusercontent.com/majocha/ThemeFontWeight/main/art/settings.png)
+
 The weights are Thin, Extra Light, Light, Normal, Medium, Semi Bold, Bold, Extra Bold and Black.
 The default for the two settings is Normal.
 

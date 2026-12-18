@@ -15,6 +15,8 @@ that you select, the settings page shows a warning.
 Go to **Tools > Options > Environment > Theme Font Weight**. Changes apply
 immediately. The settings sync to your other Visual Studio installations.
 
+![The Theme Font Weight settings page with the preview](https://raw.githubusercontent.com/majocha/ThemeFontWeight/main/art/settings.png)
+
 Each setting selects the weight of regular text. Bold text moves by the same
 amount, so it stays bolder. For example, Light (300) gives regular text 300 and
 bold text 600. The extension does not change the font family, size or colors.
