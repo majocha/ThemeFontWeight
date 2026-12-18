@@ -22,6 +22,13 @@ module Policy =
     [<Literal>]
     let DarkSetting = "environment.themeFontWeight.darkTheme"
 
+    // The settings page preview. registration.json refers to these values.
+    [<Literal>]
+    let PreviewFactoryGuid = "15b4a461-8344-4022-8818-bb3277b56457"
+
+    [<Literal>]
+    let PreviewElementId = 1u
+
     let weights =
         [ "thin", EditorFontWeight.Thin
           "extraLight", EditorFontWeight.ExtraLight

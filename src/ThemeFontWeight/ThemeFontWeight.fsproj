@@ -23,6 +23,7 @@
     <Compile Include="Policy.fs" />
     <Compile Include="FontFormatting.fs" />
     <Compile Include="Settings.fs" />
+    <Compile Include="Preview.fs" />
     <Compile Include="Package.fs" />
     <Compile Include="Editor.fs" />
   </ItemGroup>

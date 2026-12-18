@@ -38,6 +38,10 @@ let properties = root.GetProperty("properties")
 let category = root.GetProperty("categories").GetProperty("environment.themeFontWeight")
 check "Modern settings category is visible" (category.GetProperty("title").GetString() = "Theme Font Weight")
 
+let preview = category.GetProperty("previewUIFactory").GetProperty("gel")
+check "Preview uses the factory that the package registers" (preview.GetProperty("factoryGuid").GetString() = Policy.PreviewFactoryGuid)
+check "Preview uses the element that the factory makes" (preview.GetProperty("elementId").GetUInt32() = Policy.PreviewElementId)
+
 for moniker in [ Policy.LightSetting; Policy.DarkSetting ] do
     let setting = properties.GetProperty moniker
     let values = setting.GetProperty("enum").EnumerateArray() |> Seq.map _.GetString() |> Seq.toList

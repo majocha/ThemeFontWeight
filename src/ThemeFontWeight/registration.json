@@ -2,8 +2,11 @@
   "categories": {
     "environment.themeFontWeight": {
       "title": "Theme Font Weight",
-      "description": "Shift editor and classification weights together for light and dark themes, retaining bold and italic distinctions.",
-      "additionalKeywords": [ "font", "weight", "light", "dark", "editor" ]
+      "description": "The weight of editor text for light and dark themes.",
+      "additionalKeywords": [ "font", "weight", "light", "dark", "editor" ],
+      "previewUIFactory": {
+        "gel": { "factoryGuid": "15b4a461-8344-4022-8818-bb3277b56457", "elementId": 1 }
+      }
     }
   },
   "properties": {
@@ -14,7 +17,7 @@
       "enum": [ "thin", "extraLight", "light", "normal", "medium", "semiBold", "bold", "extraBold", "black" ],
       "enumItemLabels": [ "Thin", "Extra Light", "Light", "Normal", "Medium", "Semi Bold", "Bold", "Extra Bold", "Black" ],
       "title": "Light theme font weight",
-      "description": "Relative weight shift for light themes. Light shifts regular 400 to 300 and bold 700 to 600. Other formatting is retained.",
+      "description": "The weight of regular text when the theme is light.",
       "order": 0,
       "additionalKeywords": [ "font", "weight", "light", "editor" ]
     },
@@ -25,7 +28,7 @@
       "enum": [ "thin", "extraLight", "light", "normal", "medium", "semiBold", "bold", "extraBold", "black" ],
       "enumItemLabels": [ "Thin", "Extra Light", "Light", "Normal", "Medium", "Semi Bold", "Bold", "Extra Bold", "Black" ],
       "title": "Dark theme font weight",
-      "description": "Relative weight shift for dark themes. Light shifts regular 400 to 300 and bold 700 to 600. Other formatting is retained.",
+      "description": "The weight of regular text when the theme is dark.",
       "order": 1,
       "additionalKeywords": [ "font", "weight", "dark", "editor" ]
     }

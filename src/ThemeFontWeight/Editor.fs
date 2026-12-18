@@ -29,6 +29,19 @@ module internal FormatMapStates =
     let get (formatMap: IClassificationFormatMap) =
         states.GetValue(formatMap, ConditionalWeakTable<_, _>.CreateValueCallback(fun map -> FormatMapState map))
 
+// The settings page preview shows a missing weight. The log entry helps when you report a problem.
+// It is written once per font and weight in each session, because apply runs for each view.
+module internal WeightWarning =
+    let private reported = HashSet<struct (string * int)>()
+
+    let report (typeface: Media.Typeface) =
+        ThreadHelper.ThrowIfNotOnUIThread()
+
+        if reported.Add(struct (typeface.FontFamily.Source, typeface.Weight.ToOpenTypeWeight())) then
+            match FontFormatting.unsupportedWeightMessage typeface with
+            | Some message -> ActivityLog.LogWarning("Theme Font Weight", message) |> ignore
+            | None -> ()
+
 type internal ViewWeightController(view: IWpfTextView, formatMap: IClassificationFormatMap, reader: ISettingsReader) =
     let dispatcher = view.VisualElement.Dispatcher
     let mutable pending = false
@@ -51,6 +64,10 @@ type internal ViewWeightController(view: IWpfTextView, formatMap: IClassificatio
                     FontFormatting.restoreOwnedWeight baselineDefault.Original baselineDefault.Applied currentDefault
 
                 let weightedDefault = FontFormatting.shiftDefault weight baselineDefault.Original
+
+                if weight <> FontWeights.Normal then
+                    WeightWarning.report weightedDefault.Typeface
+
                 let classificationChanges =
                     formatMap.CurrentPriorityOrder
                     |> Seq.choose (fun classification ->

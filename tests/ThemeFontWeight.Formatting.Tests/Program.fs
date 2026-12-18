@@ -85,4 +85,27 @@ let main _ =
     check "Normal restores original 500-weight classification" (
         (FontFormatting.shiftClassification FontWeights.Normal custom custom).Typeface.Weight = FontWeights.Medium)
 
+    let withWeight family weight =
+        Typeface(FontFamily(family), FontStyles.Normal, weight, FontStretches.Normal)
+
+    // Consolas has only the weights 400 and 700.
+    let consolasLight = FontFormatting.unsupportedWeightMessage (withWeight "Consolas" FontWeights.Light)
+    check "Consolas Light is not supported" consolasLight.IsSome
+    check "Message gives the weight that WPF shows" (consolasLight.Value.Contains "shows weight 400")
+    check "Consolas Normal is supported" (FontFormatting.unsupportedWeightMessage (withWeight "Consolas" FontWeights.Normal)).IsNone
+    check "Consolas Bold is supported" (FontFormatting.unsupportedWeightMessage (withWeight "Consolas" FontWeights.Bold)).IsNone
+
+    let consolas = FontFamily("Consolas")
+    let lightRegular, lightBold = FontFormatting.usedWeights consolas EditorFontWeight.Light
+    check "Light asks Consolas for regular 300 and bold 600" (lightRegular.Requested = 300 && lightBold.Requested = 600)
+    check "Consolas shows 400 for regular Light text" (lightRegular.Shown = 400 && not lightRegular.IsExact)
+    check "Consolas shows 700 for bold Light text" (lightBold.Shown = 700 && not lightBold.IsExact)
+    let normalRegular, normalBold = FontFormatting.usedWeights consolas EditorFontWeight.Normal
+    check "Normal on Consolas uses exact 400 and 700" (normalRegular.IsExact && normalBold.IsExact && normalBold.Shown = 700)
+
+    if Fonts.SystemFontFamilies |> Seq.exists (fun family -> family.Source = "Cascadia Mono") then
+        for weight in [ FontWeights.ExtraLight; FontWeights.Light; FontWeights.SemiBold ] do
+            check $"Cascadia Mono {weight} is supported" (
+                (FontFormatting.unsupportedWeightMessage (withWeight "Cascadia Mono" weight)).IsNone)
+
     0

@@ -8,7 +8,8 @@ Written entirely in F#.
 |---|---|
 | ![Editor text with the default weight](https://raw.githubusercontent.com/majocha/ThemeFontWeight/main/art/before.png) | ![Editor text with a lighter weight](https://raw.githubusercontent.com/majocha/ThemeFontWeight/main/art/after.png) |
 
-You need a variable weight font, for example JetBrains Mono.
+The font must have more weights than Regular and Bold, for example Cascadia Mono or JetBrains Mono.
+Consolas has only Regular and Bold.
 
 ## Settings
 
@@ -18,12 +19,16 @@ You need a variable weight font, for example JetBrains Mono.
 
 The open editors change immediately. You do not have to restart Visual Studio.
 
+Above the settings, a preview shows the editor font and the weights that it has. For the light
+theme and for the dark theme, it shows sample text and the weights that Visual Studio uses for
+regular and bold text. If the font does not have a weight, the preview shows a warning.
+
 The weights are Thin, Extra Light, Light, Normal, Medium, Semi Bold, Bold, Extra Bold and Black.
 The default for the two settings is Normal.
 
 ## How the weight changes
 
-The weight that you select moves all editor weights by the same quantity from Normal (400):
+The weight that you select is the weight of regular text. Bold text moves by the same quantity:
 
 | Setting | Regular text | Bold text |
 |---|---|---|
@@ -38,7 +43,7 @@ the same quantity, in the range 100 to 900. Normal sets the original weights aga
 The extension does not change the font family, the size, the colors, italic text or underlines.
 
 The font must have the weight that you select. If it does not, WPF uses the nearest weight or
-makes a synthetic weight.
+makes a synthetic bold. The preview on the settings page then shows a warning.
 
 ## Light and dark themes
 
@@ -57,7 +62,7 @@ The two settings synchronize with your other Visual Studio installations. To use
 ## Requirements
 
 - Visual Studio 2026 (18.x), x64. Insiders builds are supported.
-- A variable weight font, for example JetBrains Mono.
+- A font with more weights than Regular and Bold, for example Cascadia Mono or JetBrains Mono.
 
 ## Remove the extension
 

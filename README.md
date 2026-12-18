@@ -8,14 +8,16 @@ themes and one for dark themes. Written entirely in F#.
 |---|---|
 | ![Editor text with the default weight](https://raw.githubusercontent.com/majocha/ThemeFontWeight/main/art/before.png) | ![Editor text with a lighter weight](https://raw.githubusercontent.com/majocha/ThemeFontWeight/main/art/after.png) |
 
-You need a variable weight font like JetBrains Mono.
+The font must have more weights than Regular and Bold, for example Cascadia Mono or
+JetBrains Mono. Consolas has only Regular and Bold. If the font does not have the weight
+that you select, the settings page shows a warning.
 
 Go to **Tools > Options > Environment > Theme Font Weight**. Changes apply
 immediately. The settings sync to your other Visual Studio installations.
 
-The weight is a shift from Normal (400). For example, Light (300) changes
-regular text to 300 and bold text to 600, so bold text stays bold. The
-extension does not change the font family, size or colors.
+Each setting selects the weight of regular text. Bold text moves by the same
+amount, so it stays bolder. For example, Light (300) gives regular text 300 and
+bold text 600. The extension does not change the font family, size or colors.
 
 ## Build and install
 
@@ -100,10 +102,17 @@ does **not** deploy an extension.
 `registration.json` declares a searchable Unified Settings category, validated
 enum values, defaults, labels, and descriptions. `ProvideSettingsManifest` on an
 F# `AsyncPackage` generates the manifest registration automatically at build
-time. The settings UI does not require loading the package or opening a document.
+time. The settings do not require opening a document.
 Each setting declares `migration.roamingOnly` to connect Unified Settings to
 Visual Studio's roaming store without introducing a legacy settings location
 or a separate extension-managed store.
+
+The category declares a `previewUIFactory` of the `gel` kind. When you open the settings page,
+Visual Studio finds the package through the `UIProviders` key (`ProvideUIProvider`) and loads it.
+The package registers an `IVsUIFactory` with `SVsUIFactory`. The factory makes a WPF preview
+(`Preview.fs`) that shows the editor font, its weights, and light and dark samples at the
+selected weights. If the font does not have a weight, the preview shows a warning. The preview
+reads the settings through `ISettingsReader` and updates when a setting or the editor font changes.
 
 An F# MEF `IWpfTextViewCreationListener` acquires the native Unified Settings
 service asynchronously. It reads effective values through `ISettingsReader`
